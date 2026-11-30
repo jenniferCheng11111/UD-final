@@ -1174,7 +1174,7 @@ a{color:inherit}
    server; anywhere else -> the same site the page came from.
    ===================================================================== */
 const LOCAL = location.protocol==='file:'||['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-const API_BASE = LOCAL ? 'http://127.0.0.1:8091/api/team11' : location.origin+'/api/team11';
+const API_BASE = LOCAL ? 'http://127.0.0.1:8091/11/api' : location.origin+'/11/api';
 
 /* Report categories: the same keys the backend accepts. "closes" ones turn a restroom "Reported closed". */
 const CATEGORY = {
