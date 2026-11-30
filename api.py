@@ -36,7 +36,7 @@ from starlette.websockets import WebSocketDisconnect
 # Settings (if you change PORT or API_PREFIX, change API_BASE in index.html too)
 # ---------------------------------------------------------------------------
 PORT = 8091
-API_PREFIX = "/11/api/"
+API_PREFIX = "/11/api"
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.getenv("TEAM11_DB", os.path.join(HERE, "restrooms.db"))
 INDEX_HTML = os.path.join(HERE, "index.html")
