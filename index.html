@@ -793,6 +793,36 @@ a{color:inherit}
 #view-about a{color:var(--teal-deep);font-weight:600}
 @media (max-width:860px){#view-about .wrap{padding:12px 14px 120px}}
 
+/* ---- About: added sections, jump chips, collapsible prompt tabs ---- */
+#view-about [id^="ab-"]{scroll-margin-top:calc(var(--header-h) + 14px)}
+#view-about .lede{font-size:16px;line-height:1.55;margin:0 0 12px;color:var(--ink-soft)}
+#view-about .jumps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+#view-about .jump{border:1.5px solid var(--line);background:var(--cream);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px}
+#view-about .jump:hover{background:var(--peri-soft)}
+#view-about .card h3{margin:16px 0 4px;font-size:16.5px;font-weight:700;line-height:1.3}
+#view-about .card h3:first-of-type{margin-top:4px}
+#view-about .card ul.plain,#view-about .card ol.plain{margin:0 0 8px;padding-left:20px}
+#view-about .card ul.plain li,#view-about .card ol.plain li{margin-bottom:5px}
+#view-about .note{font-size:14px;color:var(--ink-soft)}
+#view-about .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+#view-about .toolbar button{border:1.5px solid var(--line);background:var(--cream);border-radius:999px;padding:7px 13px;font-weight:600;font-size:14px;cursor:pointer;min-height:40px}
+#view-about .toolbar button:hover{background:var(--peri-soft)}
+#view-about details.ptab{border:1.5px solid var(--line);border-radius:12px;background:var(--cream);margin:8px 0}
+#view-about details.ptab>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;min-height:46px;font-weight:700;font-size:15.5px;color:var(--teal-deep)}
+#view-about details.ptab>summary::-webkit-details-marker{display:none}
+#view-about details.ptab>summary::after{content:"";width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin-top:-4px;flex:none;transition:transform .15s ease}
+#view-about details.ptab[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+#view-about details.ptab[open]>summary{border-bottom:1.5px solid var(--line)}
+#view-about .pbody{padding:12px 14px 14px}
+#view-about .pbody p{margin:8px 0 0}
+#view-about blockquote.prompt{margin:0 0 8px;padding:10px 12px;background:var(--cream-2);border-left:4px solid var(--peri);border-radius:6px;font-size:14.5px;line-height:1.55;white-space:pre-wrap}
+#view-about .pbody ul.plain{margin:0 0 4px}
+#view-about .tbl-wrap{overflow-x:auto}
+#view-about table.spec{border-collapse:collapse;width:100%;font-size:14.5px;min-width:420px}
+#view-about table.spec th,#view-about table.spec td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line);line-height:1.45}
+#view-about table.spec th{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
+@media (prefers-reduced-motion:reduce){#view-about details.ptab>summary::after{transition:none}}
+
 /* ============ Map card: Google Maps + Details row ============ */
 #view-map .card-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:2px}
 #view-map .card-actions .card-link{justify-self:auto}
@@ -1059,16 +1089,99 @@ a{color:inherit}
 <section class="view" id="view-about" aria-label="About the data" hidden>
   <div class="wrap">
     <section class="dhero"><h1><span>About the data</span></h1></section>
+    <p class="lede">NYC Public Restroom Finder · AI for Urban Data Final Project. This page explains the NYC Public Restroom Finder, its underlying dataset, how information is managed, and how the application helps people find reliable public restrooms throughout New York City.</p>
+    <div class="jumps" role="navigation" aria-label="On this page">
+      <button type="button" class="jump" data-jump="ab-overview">Project overview</button>
+      <button type="button" class="jump" data-jump="ab-data">The data</button>
+      <button type="button" class="jump" data-jump="ab-lifecycle">Data lifecycle</button>
+      <button type="button" class="jump" data-jump="ab-analysis">Analysis</button>
+      <button type="button" class="jump" data-jump="ab-design">Design choices</button>
+      <button type="button" class="jump" data-jump="ab-prompts">Prompt infrastructure</button>
+      <button type="button" class="jump" data-jump="ab-sources">Sources</button>
+    </div>
+
+    <section class="card" id="ab-overview">
+      <h2>Project Overview</h2>
+      <h3>The Problem</h3>
+      <p>Finding reliable public restrooms in NYC can be difficult. Although NYC Open Data provides restroom locations and facility information, records may be incomplete or outdated. A restroom listed as available may be temporarily closed, have restricted access, or operate outside its published hours. The dataset also lacks a way for users to submit real-time observations.</p>
+      <h3>Intended Users and Goals</h3>
+      <p>The application serves NYC residents, tourists, people with accessibility needs, parents and caregivers, and individuals with urgent restroom needs.</p>
+      <p>Its goals are to centralize restroom information, improve data accuracy, support accessibility, and provide timely community updates.</p>
+      <h3>Application Features</h3>
+      <ul class="plain">
+        <li><strong>Map Finder:</strong> Interactive map and searchable restroom listings with filters.</li>
+        <li><strong>Restroom Detail:</strong> Information about location, hours, operating status, accessibility, and amenities.</li>
+        <li><strong>Report a Problem:</strong> Allows users to report closures, incorrect hours, cleanliness issues, and accessibility concerns.</li>
+        <li><strong>About the Data:</strong> Explains the dataset, its sources, limitations, and lifecycle.</li>
+        <li><strong>Dashboard:</strong> Planned visualizations of restroom distribution, availability, accessibility, amenities, and community reports.</li>
+        <li><strong>Team:</strong> Lauren Mok, Alaysia Reape, Lina Lee, Jennifer Cheng, and Liyan Yang.</li>
+      </ul>
+      
+    </section>
+
     <section class="card">
+      <h2>The Agency’s Goal</h2>
+      <p>The Mayor’s Office of Operations (Ops) is listed as the agency associated with the Public Restrooms dataset. Information is provided by multiple city agencies and public partners, including the Departments of Parks and Recreation, Transportation, City Planning, and Citywide Administrative Services, as well as the New York Public Library, Brooklyn Public Library, Queens Public Library, and MTA.</p>
+      <p>The dataset provides public information about restroom locations, operating agencies, hours, seasonal availability, accessibility, and facility features. It is useful to residents, visitors, city agencies, facility operators, and researchers.</p>
+      <p>Our application makes this information easier to access through an interactive map and search filters. Community reporting allows users to share recent observations, helping address the gap between published records and actual restroom conditions.</p>
+    </section>
+
+    <section class="card" id="ab-data">
       <h2>Where it comes from</h2>
       <p>Restrooms come from NYC Open Data’s <a href="https://data.cityofnewyork.us/d/i7jb-7jku" target="_blank" rel="noopener">Public Restrooms</a> dataset. Our server copies it into its own database, works out each restroom’s borough from the city’s borough boundaries, and gives every restroom an ID made from its name and location, because the dataset has none.</p>
       <p id="aboutSync">Official data last copied: loading…</p>
     </section>
+
+    <section class="card">
+      <h2>The Dataset and Its Limitations</h2>
+      <p>Our primary source is the NYC Open Data Public Restrooms dataset.</p>
+      <p>Each row represents an individual restroom. Attributes include facility name, location type, operator, operating status, hours, accessibility, restroom configuration, changing stations, additional notes, and geographic coordinates.</p>
+      <p>During our November 11, 2026 review, we identified several limitations:</p>
+      <ul class="plain">
+        <li><strong>Missing information:</strong> Accessibility was missing for 143 records, operating hours for 90, and seasonal availability for 75.</li>
+        <li><strong>No unique identifier:</strong> Our prototype generates identifiers using facility names and geographic coordinates.</li>
+        <li><strong>Inconsistent hours:</strong> Operating schedules are stored as text in different formats.</li>
+        <li><strong>Incomplete location details:</strong> The dataset primarily provides geographic coordinates rather than standardized street addresses.</li>
+        <li><strong>Missing borough field:</strong> Borough information must be derived from coordinates.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Limits</h2>
+      <p>Opening hours are free text written by the city. We read the common formats and say “Hours unknown” rather than guess at the rest. Distances are straight-line, so use Directions for the real walking route.</p>
+    </section>
+
+    <section class="card">
+      <h2>How the Data Could Be Improved</h2>
+      <p>We recommend three primary improvements:</p>
+      <ul class="plain">
+        <li><strong>Stable unique identifiers:</strong> Allow records to be matched and updated reliably, even when facility names change.</li>
+        <li><strong>Structured operating hours:</strong> Store opening and closing times separately for each day to improve consistency.</li>
+        <li><strong>Last-verified dates:</strong> Show when information was most recently confirmed so users can evaluate its reliability.</li>
+      </ul>
+      <p>Additional improvements include standardized addresses, more complete accessibility information, and a public feedback process for reporting incorrect records and facility problems.</p>
+      <p class="note">These recommendations are based on our team’s dataset analysis and are not announced changes from the publisher.</p>
+    </section>
+
+    <section class="card" id="ab-lifecycle">
+      <h2>Data Lifecycle</h2>
+      <p>Our application uses two separate data sources: official NYC Open Data records and community-submitted reports.</p>
+      <ul class="plain">
+        <li><strong>Collect:</strong> Official restroom information comes from city agencies and public partners. Community reports contain observations about facility conditions and availability.</li>
+        <li><strong>Validate:</strong> Official records are checked for valid identifiers and coordinates. Community reports are checked for valid locations, categories, and required fields.</li>
+        <li><strong>Store:</strong> A SQLite database contains three tables: restrooms for official records, reports for community submissions, and confirmations for users agreeing or disagreeing with reports. The sources remain separate so user submissions cannot overwrite government records.</li>
+        <li><strong>Update:</strong> Official records are refreshed through NYC Open Data. Community reports are stored separately with timestamps and marked stale after seven days.</li>
+        <li><strong>Retrieve:</strong> REST API endpoints provide JSON data to the frontend, supporting the map, restroom detail pages, and dashboard. The backend uses Starlette, uvicorn, and SQLite behind nginx.</li>
+        <li><strong>Analyze:</strong> Dashboard visualizations summarize restroom distribution, availability, accessibility, amenities, and frequently reported issues.</li>
+      </ul>
+    </section>
+
     <section class="card">
       <h2>What the statuses mean</h2>
       <ul class="keys" id="aboutKeys"></ul>
       <p style="margin-top:12px">Colour is never the only signal: every status also has its own door shape and a text label. Missing information is shown as “unknown”, never as “no”.</p>
     </section>
+
     <section class="card">
       <h2>How community reports work</h2>
       <p>Anyone can report a problem without an account. Reports are public and unverified. A report that says a restroom is closed or out of order shows it as “Reported closed” for <span class="ttl">48</span> hours, unless the official record already says it isn’t operating. Older reports stay visible on the restroom’s page for a week.</p>
@@ -1076,9 +1189,77 @@ a{color:inherit}
       <p>The map is live: when anyone adds a restroom, it appears on everyone's map straight away, marked with a “+” badge as added by a visitor. New reports and confirmations show up live too. The “Live” light in the header shows the connection is on.</p>
       <p>To keep things fair, one visitor can send one report per restroom per hour, and answer “Still true” or “Not true” once per report.</p>
     </section>
-    <section class="card">
-      <h2>Limits</h2>
-      <p>Opening hours are free text written by the city. We read the common formats and say “Hours unknown” rather than guess at the rest. Distances are straight-line, so use Directions for the real walking route.</p>
+
+    <section class="card" id="ab-analysis">
+      <h2>Analysis</h2>
+      <p>The dashboard summarizes NYC’s public restroom infrastructure through key metrics and visualizations. Users can filter records by borough, location type, and accessibility.</p>
+      <p>Official record charts show restroom distribution by borough, accessibility level, location type, operating season, and operator. Key metrics include total restrooms, operational facilities, accessibility, changing stations, and menstrual products.</p>
+      <p>A separate community reports section tracks reports by category, reporting activity over the last 14 days, and the most-reported restrooms. Currently, no community reports have been submitted.</p>
+      <p><strong>Limitations:</strong> Official records may not reflect real-time conditions, missing information is treated as unknown, and community reports are user-submitted observations that have not been verified by the city.</p>
+    </section>
+
+    <section class="card" id="ab-design">
+      <h2>UX/UI Design Choices</h2>
+      <h3>Visual Identity and Interface</h3>
+      <p>We explored different visual styles, logo variations, textures, and color combinations using design references and Pinterest. We selected a palette of forest green, teal-blue, periwinkle, and cool cream to create an approachable identity rather than a typical government or utility website.</p>
+      <h3>Typography and Design Iteration</h3>
+      <p>We experimented with Fraunces, Instrument Sans, Lexend, Minecraft, VCR OSD Mono, and Daydream to establish a distinctive visual hierarchy. We also refined spacing, letter spacing, and padding.</p>
+      <p>Because pages were developed independently, we established shared colors, typography, spacing, and reusable components to maintain consistency. We considered loading, empty, and error states, as well as desktop and mobile layouts. Throughout development, we used design references and iterative experimentation with Claude to refine the interface.</p>
+    </section>
+
+    <section class="card" id="ab-prompts">
+      <h2>Prompt Infrastructure</h2>
+      <p>The application is built with Claude Code (Anthropic’s coding agent). Long prompts are folded away: tap a title to read it.</p>
+      <div class="toolbar">
+        <button type="button" data-expand="open">Open all prompts</button>
+        <button type="button" data-expand="close">Close all prompts</button>
+      </div>
+
+      <h3>Prompt sequence (Front End Part 1)</h3>
+      <details class="ptab"><summary>Prompt 1: Import and storage</summary><div class="pbody"><blockquote class="prompt">Create team11.py. On startup, create the three SQLite tables from the schema below if they do not exist. If restrooms is empty, fetch the NYC Open Data endpoint and import every row. Skip rows whose latitude or longitude is missing or outside New York City’s bounding box. Trim whitespace, store missing fields as NULL, and flatten website.url to a string. Derive id as the first 12 hex characters of SHA-1 over name, latitude and longitude. Derive borough from coordinates. Print how many rows were imported, skipped, and why. Add GET /health.</blockquote><p><strong>Acceptance:</strong> running the file creates team11.db; /health reports about 1,100 restrooms; running it twice does not duplicate rows.</p></div></details><details class="ptab"><summary>Prompt 2: Read API</summary><div class="pbody"><blockquote class="prompt">Add GET /restrooms and GET /restrooms/{id} as specified. Every filter is optional and filters combine with AND. When lat and lng are given, add distance_m to each result and sort ascending. Return 404 for an unknown ID. Use parameterized SQL only.</blockquote><p><strong>Acceptance:</strong> filtering by accessibility=Fully Accessible returns only those rows; an unknown ID returns 404.</p></div></details><details class="ptab"><summary>Prompt 3: Write API</summary><div class="pbody"><blockquote class="prompt">Add POST /reports and POST /reports/{id}/confirmations. Reject a report if the restroom does not exist, the category is not in the allowed list, or the note exceeds 280 characters. Set created_at on the server. Include reports, confirmation counts, and the stale flag in GET /restrooms/{id}. Add CORS headers so the HTML file can call the API.</blockquote><p><strong>Acceptance:</strong> a valid report appears in the restroom detail; each invalid case returns 400 with a clear message; the restrooms row is unchanged after a report.</p></div></details><details class="ptab"><summary>Prompt 4: Map frontend</summary><div class="pbody"><blockquote class="prompt">Create team11.html. Show a full-width Leaflet map of New York City with one marker per restroom from GET /restrooms. Colour markers by official status, and add a visible badge when a restroom has a non-stale community report. Add filter controls for borough, accessibility, location type, changing stations and menstrual products. Add a “Near me” button that uses browser geolocation and re-requests the list sorted by distance. Clicking a marker opens a detail panel with every official field, “Unknown” for missing values, and the community reports with their age. The layout must work on a phone.</blockquote><p><strong>Acceptance:</strong> markers load; each filter changes the visible markers; the detail panel separates “Official information” from “Community reports”.</p></div></details><details class="ptab"><summary>Prompt 5: Report form</summary><div class="pbody"><blockquote class="prompt">In the detail panel add a report form: a category dropdown from the allowed list, an optional note with a character counter, and a submit button. After a successful submit show a confirmation and refresh the panel. Next to each existing report add “Still true” and “Not true” buttons that post a confirmation.</blockquote><p><strong>Acceptance:</strong> a submitted report appears without reloading the page; server validation errors are shown to the user.</p></div></details><details class="ptab"><summary>Prompt 6: Analytics dashboard</summary><div class="pbody"><blockquote class="prompt">Add GET /stats and a “Dashboard” tab in team11.html. Show summary cards (total restrooms, percent operational, percent fully accessible, total reports). Show inline-SVG bar charts for restrooms per borough, accessibility by borough, location type, seasonal versus year-round, and reports by category. Show a table of the ten most-reported restrooms. Count unknown accessibility as its own group. The borough, location type and accessibility filters apply to every chart.</blockquote><p><strong>Acceptance:</strong> card totals match /health; changing a filter updates every chart.</p></div></details><details class="ptab"><summary>Prompt 7 (bonus): Real-time reports</summary><div class="pbody"><blockquote class="prompt">When a report is created, broadcast it over a WebSocket to every connected client. In team11.html, show a small notice and update the affected marker when a broadcast arrives. If the socket cannot connect, the page keeps working through the REST API.</blockquote><p><strong>Acceptance:</strong> with the page open in two browsers, a report submitted in one appears in the other within a second.</p></div></details>
+      <details class="ptab"><summary>What changed from the spec (Version 1)</summary><div class="pbody"><div class="tbl-wrap"><table class="spec"><thead><tr><th>Spec item</th><th>Version 1</th></tr></thead><tbody><tr><td>Search by address</td><td>Replaced by “Near me” and a borough filter (the dataset has no addresses, and address lookup needs an outside geocoding service)</td></tr><tr><td>Display facility addresses and directions</td><td>Show coordinates and a “Open in maps” link</td></tr><tr><td>Filter by operating hours</td><td>Filter by Year Round or Seasonal only (hours are free text)</td></tr><tr><td>Registered users</td><td>Anonymous reports only</td></tr><tr><td>Periodic synchronisation</td><td>Import on first start, plus a manual /sync route</td></tr><tr><td>Automatic report expiry</td><td>stale flag computed on read</td></tr><tr><td>Duplicate detection, conflict review</td><td>Not in version 1</td></tr></tbody></table></div></div></details>
+
+      <h3>Prompt and Infrastructure (Front End Part 2)</h3>
+      
+<p>With Claude and ChatGPT, we built the front end in ten small prompts. Each one did a single job and was checked in a browser before the next. Below, each step gives the prompt we wrote, what it produced, and what we learned. Two of the prompts were corrections from other people.</p>
+<h3>Starting point</h3>
+<p>The first versions of the map, report, and detail pages came before the prompts below. We asked to design and build each page separately before combining them into one file, and to settle the front end first and the backend after. We started with the Map Finder landing page and then did the other pages one at a time. Our early direction covered the look: a blue, green, and cool cream palette, and a hand-drawn logo reading “Public Restroom NYC” in the DK Cool Crayon font. It also covered the data: working out each restroom’s borough from its latitude and longitude, generating our own restroom IDs from name plus coordinates, and adding confirm and dispute to the interface. The result was three separate files that share one look: the same colors, fonts, and door-shaped map pins. This paragraph summarizes those early requests. The exact wording of those prompts is not recorded here.</p>
+<h3>From pages to one app</h3>
+<p>We started by finishing the About page. We attached the dataset page and the team spec and wrote “Answer all the to-dos according to this page.” We also pasted the team list and later asked “Can you give us a list of the to-dos?” That filled the page from real sources and left five open items only the team can answer: course name and term, intended users, how data is checked, and the analysis findings.</p>
+<p>Next we asked “Can you give us a design markdown,” which produced one file with the colors, fonts, status wording, and accessibility rules, so later prompts could point to it. Then we wrote “Can we put the HTML together so that we can show it clickable?” Explaining how we would use it got us one self-contained file with the map, details, report, and About page linked together.</p>
+<p>We asked for the report to be one page, with the restroom’s information on it and a direct link from the map. When the list page was missing its link, we wrote “You did not add the direct link to the map from the list page.” Naming the exact page fixed it in one pass, and every restroom in the list now has a “Show on map” link. We also asked “What would the dashboard for something like this look like?” and got a picture to react to, without building another page.</p>
+<h3>Simplifying from Bill’s feedback</h3>
+<p>Bill’s feedback was to simplify, so we pasted his notes with this prompt:</p>
+<details class="ptab"><summary>Show the full prompt</summary><div class="pbody"><blockquote class="prompt">Refine our restroom-finder app based on Bill’s feedback. Simplify the experience rather than adding features. Make it easy for a first-time user to find a restroom and report a problem with its information. Keep the existing working backend, map, and dashboard. Use our current design files as the starting point, but make the interface feel less like a default AI-generated site and more like our own project. Review every screen, button, and field: remove or combine anything that doesn’t help users find a restroom or submit a useful report. Make the report form ask about problems people actually encounter, without adding unnecessary steps. Preserve the working connections between the frontend and backend. Don’t invent new data or features. Show us a short list of what you changed and anything the test team should try before merging.</blockquote></div></details>
+<p>The result removed the Dashboard link and extra filters, cut the report form to five problem types, and kept the backend connection points. The older version was saved as team11-v1-before.html so testers can compare. The prompt worked because it gave a direction, a user, a limit, and the output we wanted. Its weak spot is that it said to keep a “working backend” and “dashboard” that don’t exist yet. Next time, we should state what actually exists. The five problem types are also a guess, not user research, so the test team should confirm them.</p>
+<p>We then asked Claude to publish team11.html as a page for the team, with one short line back. Its viewer blocks outside styles and map tiles, so the map looks plain there and uses sample restrooms. It works fully when the file is opened on a computer.</p>
+<h3>Community restrooms</h3>
+<p>We asked “What novel aspects can we add besides a community aspect for adding new bathrooms?” and then “We want to add a community-based ‘add a bathroom’ feature as well. How would we make that?” Asking before building let us settle the idea first. When we said “Can you show us?”, the feature came back merged into the main app, so we corrected it: “Do not combine it. Make it its own separate HTML so that we can send it to the other person working on this.” That gave us add-restroom.html, a standalone page where someone drops a pin, picks a type, and adds optional details. Community restrooms are saved as unverified and kept apart from the official city records.</p>
+<p>Last, we attached a screenshot and wrote “Wait, give us the page from the map as well so that we can see the interaction. We want it to look kind of like this for community ones.” The screenshot said more about the layout than words could. The result, community-map.html, shows official restrooms as green dots and community ones as door pins. Tapping a pin opens a sheet like the screenshot. Three confirmations turn a restroom green, and three “Not here” votes hide it. The three sample restrooms on that page are placeholders.</p>
+<h3>What worked</h3>
+<p>The same habits helped every time. We gave each prompt one job, explained how the result would be used, and attached the source (a page or a screenshot) instead of describing it. We named what not to do, such as “Don’t invent new data or features,” and asked for the output we wanted, such as a short change list. When something was off, we corrected it narrowly and specifically.</p>
+<details class="ptab"><summary>A template for our next prompt</summary><div class="pbody"><blockquote class="prompt">Goal: [one thing to make or change].
+Who it’s for: [the user].
+Start from: [the existing files, doc, or screenshot].
+Keep: [what must not change, and only what actually exists].
+Don’t: [no invented data, no new features, no extra steps].
+Format: [one standalone HTML file / a short change list / a checklist].
+Then: tell us what you changed and what we should test.</blockquote></div></details>
+
+
+      <h3>Prompt Infrastructure (Back End)</h3>
+      <p>How we built the NYC Public Restroom Finder with Claude.</p>
+      <details class="ptab"><summary>1. Setting up the project</summary><div class="pbody"><blockquote class="prompt">“Read our final project instructions, then restructure our current files so the app works. Focus on the UI for the restroom detail page, the report form and the map finder. Keep Team 11’s dashboard, but make the UI consistent across every page. Use our existing Python file (nyc-restroom-finder.py) as the backend.”</blockquote><blockquote class="prompt">“Do we need a separate app.js? The instructions say only a Python file and an HTML file.”</blockquote></div></details><details class="ptab"><summary>2. First round of UI changes</summary><div class="pbody"><ul class="plain"><li>Add a Google Maps link on each restroom card.</li><li>Use the Daydream pixel font for the headers.</li><li>Make the background white.</li><li>Add an “Add a restroom” page inside index.html.</li></ul></div></details><details class="ptab"><summary>3. Map and finder page changes</summary><div class="pbody"><ul class="plain"><li>Put the headline on two lines at the same size.</li><li>Change the search placeholder to “Search restrooms”.</li><li>Show the Borough, Facility type and Restroom type dropdowns all the time, move the chips into “More filters”, and make the filter text smaller.</li><li>Let the whole page scroll.</li><li>Change the pins to a teardrop shape, keeping the symbols inside them.</li><li>Use the special font only on page titles, with section titles in the regular font.</li></ul></div></details><details class="ptab"><summary>4. Report and Add pages</summary><div class="pbody"><blockquote class="prompt">“On the report page, remove all the boxes that divide information and use thin beige shadow lines as dividers. Make button outlines beige and thinner.”</blockquote><blockquote class="prompt">“Give the Add a restroom page the same look as the report page.”</blockquote></div></details><details class="ptab"><summary>5. Live updates</summary><div class="pbody"><blockquote class="prompt">“My teammate wants WebSockets. Add live updates while keeping one HTML file and one Python file.”</blockquote><p>This added instant updates when anyone adds a restroom or sends a report, with auto-refresh as a backup.</p></div></details><details class="ptab"><summary>6. Refactoring and simplifying</summary><div class="pbody"><blockquote class="prompt">“Refactor and simplify the whole app in the professor’s coding style without changing how it looks or behaves. Remove unused and duplicated code, keep every feature, don’t touch the database, and use api.py as the backend.”</blockquote></div></details>
+    </section>
+
+    <section class="card" id="ab-sources">
+      <h2>Sources</h2>
+      <ul class="plain">
+        <li>NYC Open Data — Public Restrooms</li>
+        <li>NYC Public Restroom Information</li>
+        <li>NYC City Council — Public Restroom Analysis</li>
+      </ul>
+      <p class="note">Dataset counts and missing-value observations reflect our November 11, 2026 review.</p>
     </section>
   </div>
 </section>
@@ -2502,6 +2683,25 @@ const AboutView={
     },e=>{$('#aboutSync').textContent='Couldn’t reach the server: '+e.message;});
   }
 };
+
+/* About page: jump chips and open/close all prompt tabs */
+(function(){
+  const root=document.getElementById('view-about');
+  if(!root) return;
+  root.addEventListener('click',e=>{
+    const j=e.target.closest('[data-jump]');
+    if(j){
+      const t=document.getElementById(j.dataset.jump);
+      if(t) t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+      return;
+    }
+    const x=e.target.closest('[data-expand]');
+    if(x){
+      const open=x.dataset.expand==='open';
+      root.querySelectorAll('details.ptab').forEach(d=>{d.open=open;});
+    }
+  });
+})();
 
 /* =====================================================================
    LIVE UPDATES (WebSocket at API_BASE/ws). When anyone adds a restroom, sends a report
